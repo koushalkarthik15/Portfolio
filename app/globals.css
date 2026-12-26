@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Bamboo Forest Daylight Palette — Light Mode */
+:root {
+  --paper: #dce9dd;
+  --panel: #eef5ee;
+  --ink: #12241a;
+  --soft: #2c4a38;
+  --faint: #4d6b58;
+  --line: #b1cbb6;
+  --navbg: rgba(220, 233, 221, 0.9);
+  --hl: color-mix(in srgb, #e8b64c 42%, transparent);
+  --accent: #226b3f;
+  --accent-soft: rgba(34, 107, 63, 0.14);
+
+  --emerald: #16653d;
+  --emerald-bg: #d3ebdc;
+  --emerald-line: #9ac9ad;
+
+  --violet: #553b99;
+  --violet-bg: #e6e2f4;
+  --violet-line: #c3b9e0;
+
+  --sky: #175c7d;
+  --sky-bg: #d4e8f0;
+  --sky-line: #9cc2d4;
+
+  --danger: #9c2b23;
+  --danger-bg: #f4dfdd;
+  --danger-line: #dbb0ac;
+}
+
+/* Pure Black Star Wars Palette — Dark Mode (Default) */
+html.dark {
+  --paper: #000000;
+  --panel: #0e0e11;
+  --ink: #ededed;
+  --soft: #b3b3b8;
+  --faint: #84848c;
+  --line: #242429;
+  --navbg: rgba(0, 0, 0, 0.88);
+  --hl: color-mix(in srgb, #e8b64c 28%, transparent);
+  --accent: #e8b64c;
+  --accent-soft: rgba(232, 182, 76, 0.14);
+
+  --emerald: #5ec28c;
+  --emerald-bg: #0f2018;
+  --emerald-line: #244735;
+
+  --violet: #b392f0;
+  --violet-bg: #181224;
+  --violet-line: #3d2e5c;
+
+  --sky: #6cb6ff;
+  --sky-bg: #0f1b28;
+  --sky-line: #243f5c;
+
+  --danger: #e58c7c;
+  --danger-bg: #241413;
+  --danger-line: #542c26;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  min-height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Crawl-gold marker highlighter underline for key metrics */
+.hl-mark {
+  background-image: linear-gradient(transparent 58%, var(--hl) 58%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding: 0 2px;
+  border-radius: 2px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Crisp pixel art rendering for the panda companion */
+.pixelated {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+/* Subtle accordion disclosure marker cleanup */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Panda animations */
+@keyframes pandaBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes pandaHop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-14px) scale(1.06, 0.96);
+  }
+  70% {
+    transform: translateY(-2px) scale(0.98, 1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pandaFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -30px) scale(1.15);
+  }
+}
+
+.panda-bob {
+  animation: pandaBob 0.55s steps(2, end) infinite;
+}
+
+.panda-hop {
+  animation: pandaHop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panda-float {
+  animation: pandaFloat 0.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .panda-bob {
+    animation: none;
+  }
+}
