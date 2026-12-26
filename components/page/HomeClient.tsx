@@ -22,8 +22,9 @@ import IndexRail from "@/components/layout/IndexRail";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import {
   ACHIEVEMENTS,
+  EXPERIENCE,
+  FEATURED_PROJECTS,
   PROFILE,
-  PROJECTS,
   SKILL_CATEGORIES,
   type ProjectAccent,
 } from "@/lib/data";
@@ -31,6 +32,7 @@ import {
 function accentDotColor(accent: ProjectAccent) {
   if (accent === "emerald") return "var(--emerald)";
   if (accent === "violet") return "var(--violet)";
+  if (accent === "teal") return "#5cd6c8";
   return "var(--sky)";
 }
 
@@ -133,8 +135,8 @@ export default function HomeClient() {
             className="text-[18px] leading-[1.5] mb-5 font-medium"
             style={{ color: "var(--ink)" }}
           >
-            Software engineer. I build backend systems, full-stack web apps, and
-            security tooling.
+            Computer Science undergrad graduating in 2027. Building responsive web
+            apps, REST APIs, and AI-powered systems.
           </p>
 
           <ul
@@ -142,19 +144,19 @@ export default function HomeClient() {
             style={{ color: "var(--soft)" }}
           >
             <li>
-              Computer Science undergraduate at AVN Institute with an{" "}
-              <span className="hl-mark">8.51 / 10.0</span> CGPA, focused on clean
-              architecture and scalable systems.
+              Web Development Intern at <span className="hl-mark">Peaklyy</span>{" "}
+              (Remote), shipping Next.js/TypeScript interfaces integrated with NestJS
+              APIs and Playwright E2E tests in CI.
             </li>
             <li>
-              Named a <span className="hl-mark">Top 10 Finalist</span> at the AMD
-              Ryzen Slingshot National Hackathon and{" "}
-              <span className="hl-mark">1st Place</span> winner at Mind Marathon
-              (AI &amp; Data Science).
+              B.Tech in Computer Science at AVN Institute (
+              <span className="hl-mark">8.51 / 10.0</span> CGPA, 2027 expected).
             </li>
             <li>
-              Building across Python, FastAPI, Next.js, PostgreSQL, Docker, and
-              Scikit-learn.
+              Led teams to <span className="hl-mark">Top 10</span> at AMD Ryzen
+              Slingshot National Hackathon and{" "}
+              <span className="hl-mark">First Place</span> at Mind Marathon (AI &amp;
+              Data Science).
             </li>
           </ul>
 
@@ -237,6 +239,84 @@ export default function HomeClient() {
           </div>
         </section>
 
+        {/* EXPERIENCE */}
+        <section
+          id="experience"
+          className="scroll-mt-12 py-14 border-b"
+          style={{ borderColor: "var(--line)" }}
+        >
+          <h2
+            className="text-[24px] font-medium tracking-[-0.02em] mb-6"
+            style={{ color: "var(--ink)" }}
+          >
+            Experience
+          </h2>
+
+          <div
+            className="divide-y border-y"
+            style={{ borderColor: "var(--line)" }}
+          >
+            {EXPERIENCE.map((exp) => (
+              <details
+                key={exp.id}
+                open={exp.defaultOpen}
+                className="group py-4"
+                style={{ borderColor: "var(--line)" }}
+              >
+                <summary className="flex items-start justify-between gap-4 cursor-pointer list-none">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <ChevronRight
+                      size={16}
+                      className="mt-1 shrink-0 transition-transform duration-200 group-open:rotate-90"
+                      style={{ color: "var(--faint)" }}
+                    />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="text-[17px] font-medium"
+                          style={{ color: "var(--ink)" }}
+                        >
+                          {exp.company}
+                        </span>
+                        <span
+                          className="text-[11px] font-mono px-1.5 py-0.5 rounded border"
+                          style={{
+                            borderColor: "var(--line)",
+                            color: "var(--soft)",
+                          }}
+                        >
+                          {exp.location}
+                        </span>
+                      </div>
+                      <p className="text-[14px] mt-0.5" style={{ color: "var(--faint)" }}>
+                        {exp.role}
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    className="text-xs font-mono tabular-nums shrink-0 pt-1"
+                    style={{ color: "var(--faint)" }}
+                  >
+                    {exp.period}
+                  </span>
+                </summary>
+
+                <ul
+                  className="pl-6 mt-3 space-y-2 text-[15px] leading-[1.6]"
+                  style={{ color: "var(--soft)" }}
+                >
+                  {exp.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-2">
+                      <span style={{ color: "var(--faint)" }}>–</span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
+
         {/* PROJECTS (2-column preview cards matching screenshot 2) */}
         <section
           id="projects"
@@ -251,7 +331,7 @@ export default function HomeClient() {
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {PROJECTS.map((project) => (
+            {FEATURED_PROJECTS.map((project) => (
               <article
                 key={project.slug}
                 className="group flex flex-col rounded-xl border overflow-hidden transition-colors hover:border-[var(--accent)]"
@@ -350,7 +430,7 @@ export default function HomeClient() {
             className="text-[24px] font-medium tracking-[-0.02em] mb-6"
             style={{ color: "var(--ink)" }}
           >
-            Achievements &amp; Education
+            Education &amp; Honors
           </h2>
 
           <div
@@ -408,14 +488,16 @@ export default function HomeClient() {
                   style={{ color: "var(--soft)" }}
                 >
                   <p>{item.summary}</p>
-                  <ul className="space-y-1.5">
-                    {item.details.map((detail) => (
-                      <li key={detail} className="flex gap-2">
-                        <span style={{ color: "var(--faint)" }}>–</span>
-                        <span>{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {item.details.length > 0 && (
+                    <ul className="space-y-1.5">
+                      {item.details.map((detail) => (
+                        <li key={detail} className="flex gap-2">
+                          <span style={{ color: "var(--faint)" }}>–</span>
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </details>
             ))}
@@ -445,7 +527,7 @@ export default function HomeClient() {
           </div>
 
           <dl className="divide-y" style={{ borderColor: "var(--line)" }}>
-            {SKILL_CATEGORIES.slice(0, 5).map((cat) => (
+            {SKILL_CATEGORIES.map((cat) => (
               <div
                 key={cat.title}
                 className="py-3 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4"

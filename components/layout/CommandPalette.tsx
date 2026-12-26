@@ -56,6 +56,14 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
         action: () => go("/"),
       },
       {
+        id: "nav-experience",
+        label: "Experience (Peaklyy)",
+        group: "Navigate",
+        keywords: "internship work peaklyy",
+        icon: <ArrowRight size={14} />,
+        action: () => go("/#experience"),
+      },
+      {
         id: "nav-projects",
         label: "Projects",
         group: "Navigate",

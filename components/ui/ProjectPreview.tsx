@@ -3,7 +3,6 @@ import type { ProjectItem } from "@/lib/data";
 
 /**
  * Crisp editorial miniature preview card artwork for each project.
- * Matches the clean image-top project card layout in the reference.
  */
 export default function ProjectPreview({ slug }: { slug: ProjectItem["slug"] }) {
   if (slug === "qrshield") {
@@ -33,8 +32,40 @@ export default function ProjectPreview({ slug }: { slug: ProjectItem["slug"] }) 
             <div className="min-w-0 space-y-1.5 flex-1">
               <div className="h-1.5 rounded bg-[#2a4f3c] w-full" />
               <div className="h-1.5 rounded bg-[#1d382a] w-4/5" />
-              <div className="text-[10px] font-mono text-[#5ec28c]">200 Verified</div>
+              <div className="text-[10px] font-mono text-[#5ec28c]">ML Verified</div>
             </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (slug === "ecosphere") {
+    return (
+      <div
+        className="relative w-full aspect-[16/10] overflow-hidden border-b flex items-center justify-center p-4"
+        style={{
+          background: "linear-gradient(135deg, #0b191c 0%, #10282b 100%)",
+          borderColor: "var(--line)",
+        }}
+      >
+        <div className="w-full max-w-[220px] rounded-lg border border-[#245257] bg-[#071113] p-3 shadow-lg font-mono">
+          <div className="flex items-center justify-between text-[10px] mb-2">
+            <span className="text-[#5cd6c8]">ECO MAP</span>
+            <span className="text-[#e8b64c]">● FIRMS</span>
+          </div>
+          <div className="grid grid-cols-6 gap-1 mb-2 opacity-80">
+            {[
+              "#163a3d", "#1c4d52", "#26686e", "#1c4d52", "#163a3d", "#122b2e",
+              "#1c4d52", "#d97736", "#26686e", "#5cd6c8", "#1c4d52", "#163a3d",
+              "#163a3d", "#1c4d52", "#1c4d52", "#26686e", "#e8b64c", "#163a3d",
+            ].map((bg, i) => (
+              <span key={i} className="h-2.5 rounded-[2px]" style={{ backgroundColor: bg }} />
+            ))}
+          </div>
+          <div className="flex justify-between text-[10px] text-[#7ea6aa]">
+            <span>Climate TRACE</span>
+            <span className="text-[#5cd6c8]">Copernicus</span>
           </div>
         </div>
       </div>
@@ -53,7 +84,7 @@ export default function ProjectPreview({ slug }: { slug: ProjectItem["slug"] }) 
         <div className="w-full max-w-[220px] rounded-lg border border-[#443466] bg-[#0f0b1a] p-3 shadow-lg font-mono">
           <div className="flex items-center justify-between text-[10px] mb-2">
             <span className="text-[#b392f0]">ALERT STREAM</span>
-            <span className="px-1.5 py-0.2 rounded bg-[#3a1d24] text-[#e58c7c]">HIGH</span>
+            <span className="px-1.5 rounded bg-[#3a1d24] text-[#e58c7c]">HIGH</span>
           </div>
           <div className="space-y-1.5">
             <div className="flex justify-between text-[10px]">
@@ -62,13 +93,6 @@ export default function ProjectPreview({ slug }: { slug: ProjectItem["slug"] }) 
             </div>
             <div className="w-full h-1.5 rounded bg-[#241b38] overflow-hidden">
               <div className="h-full w-[92%] bg-[#b392f0]" />
-            </div>
-            <div className="flex justify-between text-[10px] pt-1">
-              <span className="text-[#a39cb8]">103.24.78.*</span>
-              <span className="text-[#e8b64c]">0.61</span>
-            </div>
-            <div className="w-full h-1.5 rounded bg-[#241b38] overflow-hidden">
-              <div className="h-full w-[61%] bg-[#e8b64c]" />
             </div>
           </div>
         </div>
@@ -86,18 +110,17 @@ export default function ProjectPreview({ slug }: { slug: ProjectItem["slug"] }) 
     >
       <div className="w-full max-w-[220px] rounded-lg border border-[#284666] bg-[#0a121c] p-3 shadow-lg font-mono">
         <div className="flex items-center justify-between text-[10px] mb-2">
-          <span className="text-[#6cb6ff]">#dispatch-ops</span>
-          <span className="text-[#5ec28c]">● LIVE</span>
+          <span className="text-[#6cb6ff]">#crisis-ops</span>
+          <span className="text-[#5ec28c]">● LangGraph</span>
         </div>
         <div className="space-y-1.5 text-[10px]">
           <div className="rounded bg-[#132233] border border-[#223c59] px-2 py-1 text-[#d5e4f5]">
-            Flood alert · Sector 4
+            News · Weather · Inventory
           </div>
           <div className="flex items-center justify-between text-[#88a8c9] px-0.5">
-            <span>Weather: Heavy rain</span>
-            <span className="text-[#6cb6ff]">ETA 4m</span>
+            <span>Slack Bolt</span>
+            <span className="text-[#6cb6ff]">12 tables</span>
           </div>
-          <div className="h-1.5 rounded bg-[#1d344d] w-2/3" />
         </div>
       </div>
     </div>

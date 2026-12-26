@@ -20,6 +20,7 @@ import {
 function accentColor(accent: ProjectAccent) {
   if (accent === "emerald") return "var(--emerald)";
   if (accent === "violet") return "var(--violet)";
+  if (accent === "teal") return "#5cd6c8";
   return "var(--sky)";
 }
 
