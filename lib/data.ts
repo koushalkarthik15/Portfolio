@@ -69,7 +69,7 @@ export const PROFILE = {
   name: "D Koushal Karthik Rao",
   shortName: "Koushal Karthik",
   initials: "KR",
-  role: "Backend & Full-Stack Developer",
+  role: "Software Developer",
   location: "Hyderabad, India",
   timezone: "Asia/Kolkata",
   email: "koushalkarthik5@gmail.com",

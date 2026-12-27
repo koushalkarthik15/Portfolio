@@ -102,13 +102,13 @@ export default function HomeClient() {
               <Avatar />
               <div className="min-w-0">
                 <h1
-                  className="text-[28px] sm:text-[32px] font-medium leading-[1.12] tracking-[-0.03em] truncate"
+                  className="text-[28px] sm:text-[32px] font-medium leading-[1.12] tracking-[-0.03em] text-balance"
                   style={{ color: "var(--ink)" }}
                 >
                   {PROFILE.name}
                 </h1>
-                <p className="text-[14px] mt-0.5 truncate" style={{ color: "var(--faint)" }}>
-                  {PROFILE.location}
+                <p className="text-[14px] mt-0.5" style={{ color: "var(--faint)" }}>
+                  {PROFILE.role} &middot; {PROFILE.location}
                 </p>
               </div>
             </div>
@@ -135,7 +135,7 @@ export default function HomeClient() {
             className="text-[18px] leading-[1.5] mb-5 font-medium"
             style={{ color: "var(--ink)" }}
           >
-            I build Python APIs and web applications for security and incident response. I am looking for software engineering internships with a focus on backend development.
+            I build software across the stack, from user interfaces and APIs to machine learning models. I have built tools that help people check QR links, coordinate incident response and explore environmental data.
           </p>
 
           <ul
@@ -170,7 +170,7 @@ export default function HomeClient() {
               }}
             >
               <Mail size={14} />
-              Send an email
+              Contact me
             </a>
             <a
               href={PROFILE.resumeUrl}
@@ -184,7 +184,7 @@ export default function HomeClient() {
               }}
             >
               <FileText size={14} />
-              Resume
+              View resume
             </a>
           </div>
 
@@ -416,6 +416,19 @@ export default function HomeClient() {
               </article>
             ))}
           </div>
+          <div className="mt-4 flex justify-end">
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="All work on GitHub"
+              className="inline-flex items-center gap-1.5 py-1 text-sm text-[var(--soft)] hover:text-[var(--ink)]"
+            >
+              <Github size={15} aria-hidden="true" />
+              All work
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          </div>
         </section>
 
         {/* ACHIEVEMENTS & EDUCATION */}
@@ -554,7 +567,7 @@ export default function HomeClient() {
             Contact
           </h2>
           <p className="text-[16px] leading-[1.6] mb-5" style={{ color: "var(--soft)" }}>
-            For internship opportunities or questions about my projects, email me directly or use the form below.
+            I am open to software roles, internships and collaborations. Email me directly or use the form below.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mb-8 text-xs font-mono">

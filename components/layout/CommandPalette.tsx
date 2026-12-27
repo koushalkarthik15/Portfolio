@@ -194,6 +194,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
           <Search size={16} style={{ color: "var(--faint)" }} />
           <input
             ref={inputRef}
+            aria-label="Search sections, projects and actions"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);

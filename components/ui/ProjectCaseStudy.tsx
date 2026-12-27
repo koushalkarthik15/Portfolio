@@ -338,7 +338,7 @@ export default function ProjectCaseStudy({ project }: { project: ProjectItem }) 
             color: "var(--ink)",
           }}
         >
-          All work
+          Back to projects
         </Link>
       </div>
     </article>

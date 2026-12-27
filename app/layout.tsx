@@ -1,3 +1,4 @@
+import { PROFILE } from "@/lib/data";
 import type { Metadata } from "next";
 import { Newsreader } from "next/font/google";
 import "./globals.css";
@@ -16,9 +17,15 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "D Koushal Karthik Rao — Backend & Full-Stack Developer",
-  description:
-    "D Koushal Karthik Rao, computer science student in Hyderabad graduating in 2027. Explore Python APIs, machine learning projects and web development experience.",
+  metadataBase: new URL(PROFILE.portfolioUrl),
+  title: {
+    default: PROFILE.name + " | " + PROFILE.role,
+    template: "%s | " + PROFILE.name,
+  },
+  description: "Explore software projects by D Koushal Karthik Rao, from full-stack applications and machine learning to security tools and environmental dashboards.",
+  authors: [{ name: PROFILE.name }],
+  openGraph: { type: "website", siteName: PROFILE.name, images: ["/portfolio-preview"] },
+  twitter: { card: "summary_large_image", images: ["/portfolio-preview"] },
 };
 
 const themeInitScript = `

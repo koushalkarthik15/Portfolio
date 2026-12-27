@@ -6,6 +6,12 @@ import {
   SPOKEN_LANGUAGES,
 } from "@/lib/data";
 
+export const metadata = {
+  title: "Technical skills",
+  description: "Languages, frameworks and tools I use across software development, machine learning and testing.",
+  alternates: { canonical: "/skills" },
+};
+
 export default function SkillsPage() {
   return (
     <div className="max-w-[680px] mx-auto px-6 sm:px-8 pt-12 pb-10">

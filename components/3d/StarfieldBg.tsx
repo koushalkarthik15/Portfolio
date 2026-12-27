@@ -26,6 +26,8 @@ export default function StarfieldBg() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     // --- TRAVELLING MODE (locked to approved feel) ---
     const TRAVEL_STARS = 45;
     const TRAVEL_WARP = 0.14;
