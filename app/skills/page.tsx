@@ -29,11 +29,10 @@ export default function SkillsPage() {
           className="text-[32px] font-medium leading-[1.15] tracking-[-0.03em] mb-3"
           style={{ color: "var(--ink)" }}
         >
-          Technical Arsenal
+          Technical Skills
         </h1>
         <p className="text-[16px] leading-[1.6]" style={{ color: "var(--soft)" }}>
-          Languages, frameworks, architectures, and tools I use to build scalable,
-          secure systems.
+          Languages and tools I use to build APIs, train classifiers and test web applications.
         </p>
       </header>
 

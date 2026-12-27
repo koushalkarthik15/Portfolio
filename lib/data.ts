@@ -32,13 +32,10 @@ export interface ProjectItem {
   liveUrl?: string;
   detailUrl: string;
   metrics: ProjectMetric[];
-  pipelineCaption: string;
-  pipelineSubcaption: string;
+  evidence?: { label: string; href: string };
   pipelineSteps: string[];
   modules: ProjectModule[];
   details: ProjectDetail[];
-  codeCaption: string;
-  codeSnippet: string;
 }
 
 export interface ExperienceItem {
@@ -72,7 +69,7 @@ export const PROFILE = {
   name: "D Koushal Karthik Rao",
   shortName: "Koushal Karthik",
   initials: "KR",
-  role: "Full-Stack & AI Engineer",
+  role: "Backend & Full-Stack Developer",
   location: "Hyderabad, India",
   timezone: "Asia/Kolkata",
   email: "koushalkarthik5@gmail.com",
@@ -80,7 +77,7 @@ export const PROFILE = {
   avatar: "/my-photo.jpg",
   resumeUrl:
     "https://drive.google.com/file/d/1CEPCEqoD5v_VG1HoEZ7yZ0vun3j6Pg3n/view?usp=sharing",
-  availability: "Web Dev Intern @ Peaklyy · B.Tech CSE '27",
+  availability: "Web Development Intern at Peaklyy · B.Tech CSE '27",
   socials: {
     github: "https://github.com/koushalkarthik15",
     linkedin: "https://linkedin.com/in/koushalkarthikrao",
@@ -120,12 +117,12 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     id: "amd-slingshot",
     role: "Regional Finalist (Top 10 Teams)",
     org: "AMD Ryzen Slingshot National Hackathon",
-    period: "National",
+    period: "Regional round",
     badge: "Top 10",
     summary:
       "Led a multidisciplinary team to the regional top 10 at the AMD Ryzen Slingshot National Hackathon.",
     details: [
-      "Directed rapid prototyping, task breakdown, and end-to-end architecture delivery under hackathon deadlines.",
+      "Divided the work across the team and coordinated the prototype from design through integration.",
     ],
     defaultOpen: true,
   },
@@ -138,7 +135,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     summary:
       "Led the winning team at Mind Marathon, an AI and Data Science quiz at AVN Institute.",
     details: [
-      "Top team finish across machine learning, statistics, and applied data science problem solving.",
+      "The quiz covered machine learning, statistics and applied data science.",
     ],
   },
   {
@@ -168,312 +165,323 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "qrshield",
     title: "QRShield++",
-    tagline: "Phishing-safe QR links, minus the blind trust",
     shortTitle: "QRShield++",
+    tagline: "QR link analysis before navigation",
     status: "Security",
     accent: "emerald",
     featured: true,
-    summary:
-      "QR scanner that checks where a code leads and classifies phishing or malware risk with ML before redirecting through secure tokens.",
-    detailIntro:
-      "Built a QR scanner that lets users check where a code leads and assess the risk of phishing or malware before opening the link. Connected a Next.js upload interface to a FastAPI service that decodes QR images, classifies URLs with a scikit-learn ML model, and uses token-based redirects to control access.",
-    tags: ["Next.js", "FastAPI", "PostgreSQL", "scikit-learn", "Docker"],
-    githubUrl: "https://github.com/koushalkarthik15/QR-Code-security",
-    detailUrl: "/projects/qrshield",
-    metrics: [
-      { value: "[TBD ms]", label: "scan & redirect latency", note: "placeholder — add benchmark" },
-      { value: "[TBD]%", label: "ML classifier accuracy", note: "placeholder — scikit-learn eval" },
-      { value: "[TBD]", label: "URL features extracted", note: "placeholder — model vector size" },
-      { value: "[TBD]", label: "tests passing", note: "placeholder — pytest coverage" },
+    summary: "I built a QR scanner that checks 40 URL features and explains potential risks before a user opens the link.",
+    detailIntro: "I built a QR scanner that decodes the image and evaluates the payload before the user opens a link. I also audited the URL dataset and compared it with the Tranco ranking.",
+    tags: [
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL",
+      "scikit-learn",
+      "Docker"
     ],
-    pipelineCaption: "fig. 1 — QRShield++ decode, ML risk classification & token redirect flow",
-    pipelineSubcaption: "next.js · fastapi · scikit-learn · postgresql · docker",
-    pipelineSteps: ["QR Upload", "Decode URL", "ML Classifier", "Token Store", "Safe Redirect"],
+    githubUrl: "https://github.com/koushalkarthik15/QR-Code-security",
+    liveUrl: "https://qr-code-security-6caq.vercel.app",
+    detailUrl: "/projects/qrshield",
+    evidence: {
+      label: "View the 40 URL features and training split on GitHub",
+      href: "https://github.com/koushalkarthik15/QR-Code-security/blob/main/qrshieldpp-backend/app/ml/models/static_url/training_metadata.json"
+    },
+    metrics: [
+      {
+        value: "1M",
+        label: "benign URLs",
+        note: "Dataset audit"
+      },
+      {
+        value: "4.3K",
+        label: "phishing URLs",
+        note: "Dataset audit"
+      },
+      {
+        value: "40",
+        label: "URL features",
+        note: "Including host length, subdomain count and encoding"
+      },
+      {
+        value: "31",
+        label: "automated tests",
+        note: "Run in CI"
+      }
+    ],
+    pipelineSteps: [
+      "QR image",
+      "Decode payload",
+      "Check structure",
+      "Classify URL",
+      "Explain risk"
+    ],
     modules: [
       {
-        name: "Next.js Upload Interface",
-        description:
-          "Lets users upload QR images, inspect decoded destinations, and review phishing/malware risk before opening links.",
-        href: "https://github.com/koushalkarthik15/QR-Code-security",
+        name: "Image upload",
+        description: "The web client accepts a QR image so users can inspect a destination without visiting it."
       },
       {
-        name: "FastAPI Decoding Service",
-        description:
-          "Decodes uploaded QR images and orchestrates URL validation, ML classification, and token generation.",
+        name: "Payload checks",
+        description: "The backend distinguishes URLs from plain text before applying URL analysis."
       },
       {
-        name: "scikit-learn URL Classifier",
-        description:
-          "Scores decoded destination URLs for phishing and malware indicators prior to granting redirect access.",
+        name: "Threat classification",
+        description: "The classifier distinguishes benign links from risks such as phishing and malware."
       },
       {
-        name: "PostgreSQL & Docker",
-        description:
-          "Persists redirect tokens, access control state, and expiry rules inside a Dockerized stack.",
-      },
+        name: "Results",
+        description: "The interface pairs the risk assessment with an explanation."
+      }
     ],
     details: [
       {
-        title: "Token-based access control",
-        description:
-          "QR destinations are gated behind intermediary tokens so risky or unverified URLs are blocked before a browser ever opens them.",
+        title: "Class imbalance",
+        description: "Benign examples greatly outnumber phishing examples in the audited data. Overall accuracy alone could hide missed phishing links."
       },
       {
-        title: "ML-assisted URL risk scoring",
-        description:
-          "Combines QR decoding with a scikit-learn classifier to flag suspicious phishing and malware links automatically.",
-      },
-      {
-        title: "Dockerized deployment",
-        description:
-          "Containerized backend and database setup keeps local testing and cloud environments consistent.",
-      },
-      {
-        title: "[Placeholder] Dataset & model notes",
-        description:
-          "Add training dataset details, precision/recall metrics, or revocation rules from your repo here.",
-      },
-    ],
-    codeCaption: "Placeholder snippet — swap with your verbatim FastAPI QR decode/redirect handler",
-    codeSnippet: `# Placeholder — replace with your actual token redirect code
-@router.get("/r/{token}")
-async def resolve_qr_token(token: str, session: Session = Depends(get_session)):
-    record = get_active_token(session, token)
-    if not record or record.is_expired():
-        raise HTTPException(status_code=404, detail="Invalid or expired QR token")
-    risk = classify_url(record.target_url)
-    if risk.is_malicious:
-        raise HTTPException(status_code=403, detail="Blocked suspicious URL")
-    return RedirectResponse(url=record.target_url, status_code=302)`,
+        title: "Interpreting the result",
+        description: "The score helps users decide whether to proceed. A low score cannot guarantee that a destination is safe."
+      }
+    ]
   },
   {
     slug: "crisispilot",
     title: "CrisisPilot",
-    tagline: "Multi-agent incident response inside Slack",
     shortTitle: "CrisisPilot",
-    status: "AI Agents",
+    tagline: "Incident management in Slack",
+    status: "Backend & AI",
     accent: "sky",
     featured: true,
-    summary:
-      "Slack application using LangGraph AI agents (news, weather, inventory) and a 12-table SQL schema to manage crisis response end to end.",
-    detailIntro:
-      "Built a Slack application with Slack Bolt that lets teams report incidents, assign owners, and track status changes without leaving the conversation. Used LangGraph to route requests to specialized AI agents checking news, weather, and inventory, backed by a 12-table SQLAlchemy SQL schema.",
-    tags: ["Python", "FastAPI", "LangGraph", "SQLAlchemy", "Slack Bolt"],
+    summary: "Teams can assign incidents, review AI recommendations and track decisions in the Slack channel where they coordinate.",
+    detailIntro: "I built a FastAPI service that connects Slack interactions to incident records, monitoring jobs and AI agents. Responders can review evidence and recommendations alongside the history of an incident.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "SQLAlchemy",
+      "Slack Bolt"
+    ],
     githubUrl: "https://github.com/koushalkarthik15/CrisisPilot-Slack",
     detailUrl: "/projects/crisispilot",
     metrics: [
-      { value: "12", label: "SQL schema tables", note: "incidents, assignments & event histories" },
-      { value: "3", label: "specialized AI agents", note: "news, weather & inventory routing" },
-      { value: "[TBD ms]", label: "Slack command response", note: "placeholder — add benchmark" },
-      { value: "[TBD]", label: "tests passing", note: "placeholder — pytest suite" },
+      {
+        value: "50+",
+        label: "Slack handlers",
+        note: "Interactive workflows"
+      },
+      {
+        value: "12",
+        label: "database tables",
+        note: "Async SQLAlchemy"
+      },
+      {
+        value: "27",
+        label: "automated tests",
+        note: "Application test suite"
+      },
+      {
+        value: "3",
+        label: "example domains",
+        note: "News, weather and inventory"
+      }
     ],
-    pipelineCaption: "fig. 1 — CrisisPilot Slack Bolt & LangGraph multi-agent routing flow",
-    pipelineSubcaption: "slack bolt · fastapi · langgraph · sqlalchemy",
-    pipelineSteps: ["Slack Event", "LangGraph Router", "AI Agents", "12-Table SQL", "Action Update"],
+    pipelineSteps: [
+      "Slack event",
+      "Handler",
+      "Supervisor",
+      "Specialist agent",
+      "Human review"
+    ],
     modules: [
       {
-        name: "Slack Bolt Interface",
-        description:
-          "Lets teams report incidents, assign owners, and update statuses directly inside Slack threads.",
-        href: "https://github.com/koushalkarthik15/CrisisPilot-Slack",
+        name: "Slack interface",
+        description: "Slack Bolt handlers capture assignments and changes to incident status."
       },
       {
-        name: "LangGraph Agent Router",
-        description:
-          "Routes incoming incident requests to specialized agents covering live news, weather conditions, and inventory.",
+        name: "Monitoring",
+        description: "Background jobs check watchlists for developments relevant to an operation."
       },
       {
-        name: "12-Table SQL Schema",
-        description:
-          "Designed normalized SQLAlchemy tables capturing incidents, ownership assignments, and full event histories.",
+        name: "Agent routing",
+        description: "A supervisor selects a specialist based on the information a responder needs."
       },
       {
-        name: "FastAPI Backend",
-        description:
-          "Coordinates webhook handling, agent execution, and persistent audit updates cleanly.",
-      },
+        name: "Incident history",
+        description: "SQLite stores incident records, evidence and an audit timeline."
+      }
     ],
     details: [
       {
-        title: "Conversation-native incident workflow",
-        description:
-          "Teams manage the entire incident lifecycle — reporting, owner assignment, and status changes — inside Slack without context switching.",
+        title: "Human review",
+        description: "Responders can inspect the evidence behind a recommendation before deciding how to act."
       },
       {
-        title: "Specialized LangGraph routing",
-        description:
-          "Decomposes recommendations into focused agents (news, weather, inventory) so responses stay structured and relevant.",
-      },
-      {
-        title: "Auditable 12-table relational design",
-        description:
-          "Tracks full assignment trails and status transitions in SQLAlchemy for clear post-incident review.",
-      },
-      {
-        title: "[Placeholder] Agent prompt & retry notes",
-        description:
-          "Add exact LLM provider details, state graph nodes, or webhook signature verification from your repo.",
-      },
-    ],
-    codeCaption: "Placeholder snippet — swap with your verbatim LangGraph router or Slack Bolt handler",
-    codeSnippet: `# Placeholder — replace with your actual LangGraph / Slack Bolt code
-async def route_incident(state: CrisisState):
-    intent = classify_intent(state["message"])
-    if intent == "weather":
-        return await weather_agent.run(state)
-    if intent == "inventory":
-        return await inventory_agent.run(state)
-    return await news_agent.run(state)`,
+        title: "Separating storage from Slack",
+        description: "Repository classes handle database access. Dependency injection lets handlers use those classes without managing database sessions directly."
+      }
+    ]
   },
   {
     slug: "ecosphere",
     title: "EcoSphere",
-    tagline: "Emissions & wildfire intelligence on an interactive map",
     shortTitle: "EcoSphere",
-    status: "Live",
+    tagline: "Emissions and wildfire data on one map",
+    status: "Climate data",
     accent: "teal",
     featured: true,
-    summary:
-      "Interactive map dashboards combining Climate TRACE emissions, NASA FIRMS fire detections, and Copernicus satellite data via JWT FastAPI.",
-    detailIntro:
-      "Created dashboards for residents, farmers, and industry users to explore carbon emissions and wildfire activity on an interactive map. Combined Climate TRACE emissions data, NASA FIRMS fire detections, and Copernicus satellite data in a Next.js + TypeScript interface backed by a JWT-authenticated FastAPI service.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "JWT", "Docker"],
+    summary: "Explore emissions, wildfire detections and satellite observations through dashboards for residents, farmers and industry.",
+    detailIntro: "For this hackathon project, I worked on bringing environmental data from several providers into one dashboard. Users can explore conditions in a region through a view tailored to their role.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "FastAPI"
+    ],
     githubUrl: "https://github.com/koushalkarthik15/EcoSphere",
     liveUrl: "https://eco-sphere-wine.vercel.app",
     detailUrl: "/projects/ecosphere",
     metrics: [
-      { value: "3", label: "satellite & data feeds", note: "Climate TRACE, NASA FIRMS & Copernicus" },
-      { value: "3", label: "user dashboard views", note: "residents, farmers & industry" },
-      { value: "JWT", label: "API authentication", note: "secured FastAPI backend" },
-      { value: "[TBD]", label: "regions / records mapped", note: "placeholder — add dataset count" },
+      {
+        value: "3",
+        label: "dashboard roles",
+        note: "Residents, farmers and industry"
+      },
+      {
+        value: "CO₂",
+        label: "emissions data",
+        note: "Climate TRACE"
+      },
+      {
+        value: "FIRMS",
+        label: "active fires",
+        note: "NASA observations"
+      },
+      {
+        value: "EO",
+        label: "Earth observation",
+        note: "Copernicus"
+      }
     ],
-    pipelineCaption: "fig. 1 — EcoSphere geospatial ingestion & JWT FastAPI architecture",
-    pipelineSubcaption: "climate trace · nasa firms · copernicus · fastapi (jwt) · next.js",
-    pipelineSteps: ["3 Data Feeds", "FastAPI (JWT)", "Geo Aggregation", "Next.js UI", "Interactive Map"],
+    pipelineSteps: [
+      "Select role",
+      "Choose region",
+      "Request data",
+      "Map observations"
+    ],
     modules: [
       {
-        name: "Next.js Interactive Map",
-        description:
-          "Responsive TypeScript & Tailwind dashboards tailored for residents, farmers, and industry users.",
-        href: "https://eco-sphere-wine.vercel.app",
+        name: "Climate TRACE",
+        description: "Emissions estimates provide context for industrial activity in a region."
       },
       {
-        name: "JWT-Authenticated FastAPI",
-        description:
-          "Serves normalized carbon emissions and wildfire endpoints protected with JWT authentication.",
-        href: "https://github.com/koushalkarthik15/EcoSphere",
+        name: "NASA FIRMS",
+        description: "Active fire detections highlight locations worth investigating."
       },
       {
-        name: "Multi-Source Data Fusion",
-        description:
-          "Combines Climate TRACE emissions, NASA FIRMS fire detections, and Copernicus satellite feeds.",
+        name: "Copernicus",
+        description: "Satellite observations add geographic context to the map."
       },
       {
-        name: "Docker Containerization",
-        description:
-          "Packaged backend services with Docker for clean deployment and reproducible local setup.",
-      },
+        name: "Dashboard",
+        description: "Next.js presents the data through role-specific views backed by FastAPI."
+      }
     ],
     details: [
       {
-        title: "Role-tailored environmental dashboards",
-        description:
-          "Presents actionable views for residents, farmers, and industry stakeholders rather than a single raw data dump.",
+        title: "Different questions by role",
+        description: "A farmer can look for nearby fire activity while an industrial user can focus on emissions in the same region."
       },
       {
-        title: "Three authoritative geospatial sources",
-        description:
-          "Unifies Climate TRACE, NASA FIRMS active fire alerts, and Copernicus satellite data inside one interactive map.",
-      },
-      {
-        title: "JWT-secured FastAPI service",
-        description:
-          "Protects API routes cleanly while keeping the Next.js frontend decoupled and fast.",
-      },
-      {
-        title: "[Placeholder] Caching & map library notes",
-        description:
-          "Add exact map library (e.g., Leaflet/Mapbox), polling interval, or API caching details here.",
-      },
-    ],
-    codeCaption: "Placeholder snippet — swap with your verbatim JWT FastAPI route",
-    codeSnippet: `# Placeholder — replace with your actual EcoSphere FastAPI handler
-@router.get("/emissions/wildfires")
-async def get_environmental_layers(
-    region: str,
-    user: User = Depends(verify_jwt_token),
-):
-    emissions = await fetch_climate_trace(region)
-    fires = await fetch_nasa_firms(region)
-    satellite = await fetch_copernicus(region)
-    return {"emissions": emissions, "fires": fires, "satellite": satellite}`,
+        title: "Reading the map",
+        description: "Fire detections and emissions estimates describe different phenomena. Keeping the sources visible helps users interpret each layer."
+      }
+    ]
   },
   {
     slug: "mini-soc",
     title: "Mini-SOC",
-    tagline: "Automated log triage and threat scoring",
     shortTitle: "Mini-SOC",
-    status: "Archive",
+    tagline: "Network monitoring and alert triage",
+    status: "Team lead",
     accent: "violet",
-    featured: false,
-    summary:
-      "Modular Security Operations Center ingesting logs, classifying threat severity with Random Forest ML, and enriching IPs via GeoLite2.",
-    detailIntro:
-      "A modular Security Operations Center built to ingest security logs, predict threat severity via Random Forest machine learning, and geolocate malicious activity in real time. Led a team of 4 engineers.",
-    tags: ["Python", "scikit-learn", "SQLite", "GeoLite2"],
+    featured: true,
+    summary: "I led a team of four building a network monitoring dashboard. Our classifier achieved 96% precision and 61% recall for attacks on 1,908 test sessions.",
+    detailIntro: "I led a team of four building a dashboard that scores network sessions and maps source IPs. We evaluated a Random Forest classifier on 1,908 held-out sessions, including 866 labeled attacks, from a dataset of 9,537 sessions.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "SQLite",
+      "React"
+    ],
     githubUrl: "https://github.com/koushalkarthik15/SecurityOperationCenter",
     detailUrl: "/projects/mini-soc",
+    evidence: {
+      label: "View the classification report and test split on GitHub",
+      href: "https://github.com/koushalkarthik15/SecurityOperationCenter/blob/main/backend/ml/train_model.ipynb"
+    },
     metrics: [
-      { value: "[TBD]%", label: "model precision", note: "placeholder — Random Forest eval" },
-      { value: "4", label: "engineers led", note: "team lead — architecture & integration" },
-      { value: "[TBD]", label: "logs processed", note: "placeholder — dataset size" },
-      { value: "[TBD]%", label: "false-positive drop", note: "placeholder — vs baseline" },
+      {
+        value: "81.2%",
+        label: "test accuracy",
+        note: "Across all 1,908 test sessions"
+      },
+      {
+        value: "96%",
+        label: "attack precision",
+        note: "Share of predicted attacks that were labeled attacks"
+      },
+      {
+        value: "61%",
+        label: "attack recall",
+        note: "Share of the 866 labeled attacks detected"
+      },
+      {
+        value: "0.75",
+        label: "attack F1 score",
+        note: "Harmonic mean of precision and recall"
+      }
     ],
-    pipelineCaption: "fig. 1 — Mini-SOC log ingestion & ML scoring pipeline",
-    pipelineSubcaption: "python · scikit-learn · maxmind geolite2 · sqlite",
-    pipelineSteps: ["Raw Logs", "Parser", "GeoLite2 IP", "Random Forest", "Risk Score"],
+    pipelineSteps: [
+      "Session log",
+      "Extract features",
+      "Score risk",
+      "Update dashboard",
+      "Check alert threshold"
+    ],
     modules: [
       {
-        name: "Ingestion & Parser",
-        description:
-          "Normalizes incoming security events into structured vectors ready for scoring and persistence.",
-        href: "https://github.com/koushalkarthik15/SecurityOperationCenter",
+        name: "Traffic simulator",
+        description: "A simulator generates sample events for testing the monitoring workflow."
       },
       {
-        name: "ML Classifier (Random Forest)",
-        description:
-          "scikit-learn classification model predicting attack probability and threat category with low noise.",
+        name: "Classification",
+        description: "The model labels sessions as normal, suspicious or malicious."
       },
       {
-        name: "GeoLite2 Enrichment",
-        description:
-          "Maps raw source IPs to geographic origins to surface anomalous logins and brute-force bursts.",
+        name: "Geolocation",
+        description: "GeoIP2 and Leaflet display approximate source locations on a map."
       },
       {
-        name: "Persistence & Triage (SQLite)",
-        description:
-          "Stores scored alerts and reputation history so analysts can investigate high-severity incidents first.",
-      },
+        name: "Notifications",
+        description: "The service sends email when a score exceeds a configurable threshold."
+      }
     ],
     details: [
       {
-        title: "Random Forest severity classification",
-        description:
-          "Scores event vectors dynamically to separate benign noise from high-confidence threat signals.",
+        title: "Alert volume",
+        description: "Administrators can adjust the alert threshold while keeping lower-scoring events visible in the dashboard."
       },
       {
-        title: "Geospatial anomaly enrichment",
-        description:
-          "MaxMind GeoLite2 tags each event with origin metadata, catching suspicious regions and distributed probes.",
+        title: "Detection tradeoff",
+        description: "The classifier missed about 39% of labeled attacks in the test set. Its high precision makes flagged sessions useful for prioritizing review, but unflagged sessions can still contain attacks."
       },
-    ],
-    codeCaption: "Placeholder snippet — swap with your verbatim risk-scoring logic",
-    codeSnippet: `# Placeholder — replace with your actual risk scoring code
-def score_event(event_features: dict, ip_geo: dict, model) -> float:
-    ml_prob = model.predict_proba([vectorize(event_features)])[0][1]
-    geo_penalty = 0.2 if ip_geo.get("is_anomalous") else 0.0
-    return round(min(1.0, ml_prob + geo_penalty), 2)`,
-  },
+      {
+        title: "API and test coverage",
+        description: "The dashboard connects to seven REST endpoints. The project includes 26 automated tests across pytest and Jest."
+      }
+    ]
+  }
 ];
 
 export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
@@ -481,7 +489,7 @@ export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Languages",
-    skills: ["Python", "JavaScript", "TypeScript", "SQL", "HTML", "CSS"],
+    skills: ["Python", "Java", "C", "JavaScript", "TypeScript", "SQL", "HTML", "CSS"],
   },
   {
     title: "Frontend",
@@ -491,7 +499,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: "Backend & APIs",
     skills: [
       "FastAPI",
-      "Django",
+      "Django", "Slack Bolt",
       "REST APIs",
       "JWT authentication",
       "NestJS API integration",
@@ -507,7 +515,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: "DevOps & Testing",
-    skills: ["Git", "GitHub Actions", "Docker", "Linux", "pytest", "Jest", "Playwright"],
+    skills: ["Git", "GitHub Actions", "Docker", "Linux", "pytest", "Jest", "Vitest", "Playwright"],
   },
 ];
 

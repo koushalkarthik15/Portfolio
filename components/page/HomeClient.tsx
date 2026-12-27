@@ -135,8 +135,7 @@ export default function HomeClient() {
             className="text-[18px] leading-[1.5] mb-5 font-medium"
             style={{ color: "var(--ink)" }}
           >
-            Computer Science undergrad graduating in 2027. Building responsive web
-            apps, REST APIs, and AI-powered systems.
+            I build Python APIs and web applications for security and incident response. I am looking for software engineering internships with a focus on backend development.
           </p>
 
           <ul
@@ -145,15 +144,14 @@ export default function HomeClient() {
           >
             <li>
               Web Development Intern at <span className="hl-mark">Peaklyy</span>{" "}
-              (Remote), shipping Next.js/TypeScript interfaces integrated with NestJS
-              APIs and Playwright E2E tests in CI.
+              working with Next.js, NestJS APIs and Playwright.
             </li>
             <li>
               B.Tech in Computer Science at AVN Institute (
               <span className="hl-mark">8.51 / 10.0</span> CGPA, 2027 expected).
             </li>
             <li>
-              Led teams to <span className="hl-mark">Top 10</span> at AMD Ryzen
+              Led teams to the <span className="hl-mark">regional top 10</span> at the AMD Ryzen
               Slingshot National Hackathon and{" "}
               <span className="hl-mark">First Place</span> at Mind Marathon (AI &amp;
               Data Science).
@@ -193,7 +191,7 @@ export default function HomeClient() {
           {/* Quiet bordered social pills matching reference */}
           <div className="mt-5">
             <p className="text-xs mb-2.5" style={{ color: "var(--faint)" }}>
-              Here are my <strong style={{ color: "var(--ink)" }}>socials</strong>
+              Find me online
             </p>
             <div className="flex flex-wrap gap-2 text-xs font-mono">
               <a
@@ -340,7 +338,7 @@ export default function HomeClient() {
                   borderColor: "var(--line)",
                 }}
               >
-                <Link href={project.detailUrl} className="block">
+                <Link href={project.detailUrl} aria-label={`View ${project.title} case study`} className="block">
                   <ProjectPreview slug={project.slug} />
                 </Link>
 
@@ -522,7 +520,7 @@ export default function HomeClient() {
               className="inline-flex items-center gap-1 text-xs font-mono underline underline-offset-4 decoration-[var(--line)] hover:decoration-[var(--accent)] transition-colors"
               style={{ color: "var(--soft)" }}
             >
-              Full arsenal <ArrowUpRight size={12} />
+              View all skills <ArrowUpRight size={12} />
             </Link>
           </div>
 
@@ -556,8 +554,7 @@ export default function HomeClient() {
             Contact
           </h2>
           <p className="text-[16px] leading-[1.6] mb-5" style={{ color: "var(--soft)" }}>
-            Email is the fastest way to reach me. I read everything — feel free to
-            send a note below or copy my address directly.
+            For internship opportunities or questions about my projects, email me directly or use the form below.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mb-8 text-xs font-mono">
@@ -697,7 +694,7 @@ export default function HomeClient() {
                   color: "var(--emerald)",
                 }}
               >
-                Transmission received — thank you! I will reply soon.
+                Thank you for getting in touch.
               </div>
             )}
 

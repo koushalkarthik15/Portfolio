@@ -44,7 +44,7 @@ export default function SmartPlannerCaseStudy() {
 
           <div className="flex gap-4 mt-8">
             <a
-              href="https://github.com/koushalkarthik15"
+              href="https://github.com/koushalkarthik15/AMDhackathon-backend"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-3 bg-white text-black font-medium rounded-full hover:bg-neutral-200 transition-colors"

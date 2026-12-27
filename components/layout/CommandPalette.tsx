@@ -81,7 +81,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
       },
       {
         id: "nav-skills",
-        label: "Technical Arsenal (Skills)",
+        label: "Technical Skills",
         group: "Navigate",
         keywords: "stack languages tools",
         icon: <ArrowRight size={14} />,

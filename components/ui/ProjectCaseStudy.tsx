@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
+import ProjectPreview from "./ProjectPreview";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -129,14 +131,12 @@ export default function ProjectCaseStudy({ project }: { project: ProjectItem }) 
       {/* NUMBERS (2-column metric cards matching screenshot 1) */}
       <section className="mb-14">
         <h2
-          className="text-[22px] font-medium tracking-[-0.02em] mb-1"
+          className="text-[22px] font-medium tracking-[-0.02em] mb-5"
           style={{ color: "var(--ink)" }}
         >
-          Numbers
+          {project.slug === "mini-soc" ? "Model performance on held-out data" : "Project highlights"}
         </h2>
-        <p className="text-[13px] italic mb-5" style={{ color: "var(--faint)" }}>
-          Measured, not imagined — placeholders until you fill in your real stats
-        </p>
+
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {project.metrics.map((metric) => (
@@ -163,19 +163,43 @@ export default function ProjectCaseStudy({ project }: { project: ProjectItem }) 
             </div>
           ))}
         </div>
+        {project.evidence && (
+          <a
+            href={project.evidence.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-1 text-sm underline underline-offset-4"
+          >
+            {project.evidence.label} <ArrowUpRight size={14} />
+          </a>
+        )}
       </section>
 
-      {/* THE PIPELINE (framed placeholder diagram matching screenshot 2) */}
+      {/* THE PIPELINE (workflow diagram) */}
       <section className="mb-14">
         <h2
-          className="text-[22px] font-medium tracking-[-0.02em] mb-1"
+          className="text-[22px] font-medium tracking-[-0.02em] mb-5"
           style={{ color: "var(--ink)" }}
         >
-          The pipeline
+          System architecture
         </h2>
-        <p className="text-[13px] italic mb-5" style={{ color: "var(--faint)" }}>
-          Replace this placeholder flow with an architecture diagram image later
-        </p>
+        {project.slug === "mini-soc" ? (
+          <div className="space-y-5">
+            {[
+              { src: "/mini-soc-dashboard.png", width: 1294, height: 586, label: "Monitoring dashboard", alt: "Dashboard with a threat map, risk scores and recent events" },
+              { src: "/mini-soc-architecture.png", width: 1411, height: 768, label: "System diagram from our team report", alt: "Next.js dashboard and log simulator connected to a Python API, Random Forest classifier, alert manager and SQLite database" },
+            ].map(({ src, label, alt, width, height }) => (
+              <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="block">
+                <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 700px) 95vw, 680px" className="w-full h-auto rounded-lg" />
+                <span className="mt-2 flex items-center gap-1 text-sm">{label} <ArrowUpRight size={14} /></span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <ProjectPreview slug={project.slug} detail />
+        )}
+        <h3 className="mt-7 mb-3 text-lg">Workflow</h3>
+
 
         <figure
           className="rounded-xl border p-5"
@@ -205,24 +229,18 @@ export default function ProjectCaseStudy({ project }: { project: ProjectItem }) 
               </React.Fragment>
             ))}
           </div>
-          <figcaption className="mt-4 space-y-0.5 text-[12px] font-mono">
-            <div style={{ color: "var(--soft)" }}>{project.pipelineCaption}</div>
-            <div style={{ color: "var(--faint)" }}>{project.pipelineSubcaption}</div>
-          </figcaption>
         </figure>
       </section>
 
       {/* MODULES / SUBSYSTEMS (2-column grid matching screenshot 2) */}
       <section className="mb-14">
         <h2
-          className="text-[22px] font-medium tracking-[-0.02em] mb-1"
+          className="text-[22px] font-medium tracking-[-0.02em] mb-5"
           style={{ color: "var(--ink)" }}
         >
-          Architecture components
+          Components
         </h2>
-        <p className="text-[13px] italic mb-5" style={{ color: "var(--faint)" }}>
-          Each subsystem cleanly separated by responsibility
-        </p>
+
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {project.modules.map((mod) => (
@@ -265,14 +283,12 @@ export default function ProjectCaseStudy({ project }: { project: ProjectItem }) 
       {/* DETAILS (hairline-divided list card matching screenshot 3) */}
       <section className="mb-14">
         <h2
-          className="text-[22px] font-medium tracking-[-0.02em] mb-1"
+          className="text-[22px] font-medium tracking-[-0.02em] mb-5"
           style={{ color: "var(--ink)" }}
         >
-          Details
+          Engineering decisions
         </h2>
-        <p className="text-[13px] italic mb-5" style={{ color: "var(--faint)" }}>
-          The engineering decisions that don&apos;t show up in a demo
-        </p>
+
 
         <div
           className="rounded-xl border divide-y overflow-hidden"
@@ -296,29 +312,6 @@ export default function ProjectCaseStudy({ project }: { project: ProjectItem }) 
         </div>
       </section>
 
-      {/* FROM THE CODE (terminal code block matching screenshot 4) */}
-      <section className="mb-14">
-        <h2
-          className="text-[22px] font-medium tracking-[-0.02em] mb-1"
-          style={{ color: "var(--ink)" }}
-        >
-          From the code
-        </h2>
-        <p className="text-[13px] italic mb-5" style={{ color: "var(--faint)" }}>
-          {project.codeCaption}
-        </p>
-
-        <pre
-          className="rounded-xl border p-5 overflow-x-auto text-[12px] leading-[1.65] font-mono"
-          style={{
-            backgroundColor: "#0a0b0e",
-            borderColor: "var(--line)",
-            color: "#e7e1d6",
-          }}
-        >
-          <code>{project.codeSnippet}</code>
-        </pre>
-      </section>
 
       {/* Bottom next-project navigation (matching screenshot 4) */}
       <div

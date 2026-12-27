@@ -16,9 +16,9 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "D Koushal Karthik Rao — Full-Stack & Backend Engineer",
+  title: "D Koushal Karthik Rao — Backend & Full-Stack Developer",
   description:
-    "Portfolio of D Koushal Karthik Rao. Showcasing backend architecture, full-stack applications, security systems, and ML pipelines.",
+    "D Koushal Karthik Rao, computer science student in Hyderabad graduating in 2027. Explore Python APIs, machine learning projects and web development experience.",
 };
 
 const themeInitScript = `
