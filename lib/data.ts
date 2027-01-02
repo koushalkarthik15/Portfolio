@@ -18,7 +18,7 @@ export interface ProjectDetail {
 }
 
 export interface ProjectItem {
-  slug: "qrshield" | "crisispilot" | "ecosphere" | "mini-soc";
+  slug: "budgetatlas" | "qrshield" | "crisispilot" | "ecosphere" | "mini-soc";
   title: string;
   tagline: string;
   shortTitle: string;
@@ -32,6 +32,7 @@ export interface ProjectItem {
   liveUrl?: string;
   detailUrl: string;
   metrics: ProjectMetric[];
+  benchmarkNote?: string;
   evidence?: { label: string; href: string };
   pipelineSteps: string[];
   modules: ProjectModule[];
@@ -163,6 +164,43 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    slug: "budgetatlas",
+    title: "Budget Atlas",
+    shortTitle: "Budget Atlas",
+    tagline: "State budgets and public outcomes",
+    status: "Public finance",
+    accent: "teal",
+    featured: true,
+    summary: "I built a conversational AI platform for exploring Indian state spending, development outcomes and policy initiatives. With Gemini enabled, the pass rate rose from 46.7% to 96.7% on a fixed 30-question development benchmark.",
+    detailIntro: "I combined SQL analytics, semantic document retrieval and LLM-assisted reasoning to answer questions about public spending in Andhra Pradesh and Telangana. Budget Atlas carries context across follow-ups, splits complex questions into separate tasks and checks each answer against its sources.",
+    tags: ["Python", "FastAPI", "React", "SQLite", "ChromaDB", "BGE Embeddings", "FAISS", "Gemini", "Pydantic", "Pytest"],
+    githubUrl: "https://github.com/koushalkarthik15/BudgetAtlas",
+    detailUrl: "/projects/budgetatlas",
+    evidence: {
+      label: "Explore the example conversation on GitHub",
+      href: "https://github.com/koushalkarthik15/BudgetAtlas#example-conversation"
+    },
+    metrics: [
+      { value: "96.7%", label: "Benchmark pass rate", note: "29 of 30 development questions with Gemini enabled" },
+      { value: "+50 pp", label: "Improvement over baseline", note: "From 46.7% to 96.7% on the same questions" },
+      { value: "492", label: "Automated tests passed", note: "Regression suite covering calculations and citations" },
+      { value: "144", label: "Traceable financial cells", note: "Each figure links back to its source" }
+    ],
+    benchmarkNote: "The benchmark used 30 fixed development questions. Provider availability varied between runs. Independent testing on unseen questions is still pending.",
+    pipelineSteps: ["Ask a question", "Validate request", "Look up records", "Check evidence", "Show sources"],
+    modules: [
+      { name: "Conversation and query planning", description: "React keeps follow-up context in memory. FastAPI validates requests, and Gemini can help split a question into spending, outcome and policy queries." },
+      { name: "Spending calculations", description: "Python calculates changes from validated SQLite records and keeps original estimates, revised estimates and actual spending separate." },
+      { name: "Hybrid RAG", description: "The system combines SQL results with policy passages retrieved using BGE embeddings and ChromaDB. Nine validation gates check figures and citations before the answer reaches the reader." }
+    ],
+    details: [
+      { title: "Comparing reporting periods", description: "Budget Atlas preserves calendar, school and crop years for outcome data and flags gaps when those periods differ from the fiscal year." },
+      { title: "Interpreting trends", description: "Telangana’s infant mortality rate fell from 20 to 18 per 1,000 live births. The app explains why that statewide trend alone cannot establish the impact of the KCR Kit programme." },
+      { title: "Offline performance", description: "The offline benchmark pass rate rose from 33.3% to 80%, allowing more questions to be answered without an external language model." },
+      { title: "Drafting objectives", description: "Budget Atlas combines spending records, outcome trends and policy evidence to draft objectives and key results (OKRs) for human review." }
+    ]
+  },
+  {
     slug: "qrshield",
     title: "QRShield++",
     shortTitle: "QRShield++",
@@ -203,9 +241,9 @@ export const PROJECTS: ProjectItem[] = [
         note: "Including host length, subdomain count and encoding"
       },
       {
-        value: "31",
-        label: "automated tests",
-        note: "Run in CI"
+        value: "8/8",
+        label: "test URLs classified correctly",
+        note: "Random Forest trained on 28 URLs"
       }
     ],
     pipelineSteps: [
@@ -235,165 +273,16 @@ export const PROJECTS: ProjectItem[] = [
     ],
     details: [
       {
+        title: "Model evaluation",
+        description: "The recorded training run used 28 URLs for training and 8 for testing. Both logistic regression and Random Forest classified all 8 correctly. This small test set cannot establish performance on the larger audited dataset."
+      },
+      {
         title: "Class imbalance",
         description: "Benign examples greatly outnumber phishing examples in the audited data. Overall accuracy alone could hide missed phishing links."
       },
       {
         title: "Interpreting the result",
         description: "The score helps users decide whether to proceed. A low score cannot guarantee that a destination is safe."
-      }
-    ]
-  },
-  {
-    slug: "crisispilot",
-    title: "CrisisPilot",
-    shortTitle: "CrisisPilot",
-    tagline: "Incident management in Slack",
-    status: "Backend & AI",
-    accent: "sky",
-    featured: true,
-    summary: "Teams can assign incidents, review AI recommendations and track decisions in the Slack channel where they coordinate.",
-    detailIntro: "I built a FastAPI service that connects Slack interactions to incident records, monitoring jobs and AI agents. Responders can review evidence and recommendations alongside the history of an incident.",
-    tags: [
-      "Python",
-      "FastAPI",
-      "LangGraph",
-      "SQLAlchemy",
-      "Slack Bolt"
-    ],
-    githubUrl: "https://github.com/koushalkarthik15/CrisisPilot-Slack",
-    detailUrl: "/projects/crisispilot",
-    metrics: [
-      {
-        value: "50+",
-        label: "Slack handlers",
-        note: "Interactive workflows"
-      },
-      {
-        value: "12",
-        label: "database tables",
-        note: "Async SQLAlchemy"
-      },
-      {
-        value: "27",
-        label: "automated tests",
-        note: "Application test suite"
-      },
-      {
-        value: "3",
-        label: "example domains",
-        note: "News, weather and inventory"
-      }
-    ],
-    pipelineSteps: [
-      "Slack event",
-      "Handler",
-      "Supervisor",
-      "Specialist agent",
-      "Human review"
-    ],
-    modules: [
-      {
-        name: "Slack interface",
-        description: "Slack Bolt handlers capture assignments and changes to incident status."
-      },
-      {
-        name: "Monitoring",
-        description: "Background jobs check watchlists for developments relevant to an operation."
-      },
-      {
-        name: "Agent routing",
-        description: "A supervisor selects a specialist based on the information a responder needs."
-      },
-      {
-        name: "Incident history",
-        description: "SQLite stores incident records, evidence and an audit timeline."
-      }
-    ],
-    details: [
-      {
-        title: "Human review",
-        description: "Responders can inspect the evidence behind a recommendation before deciding how to act."
-      },
-      {
-        title: "Separating storage from Slack",
-        description: "Repository classes handle database access. Dependency injection lets handlers use those classes without managing database sessions directly."
-      }
-    ]
-  },
-  {
-    slug: "ecosphere",
-    title: "EcoSphere",
-    shortTitle: "EcoSphere",
-    tagline: "Emissions and wildfire data on one map",
-    status: "Climate data",
-    accent: "teal",
-    featured: true,
-    summary: "Explore emissions, wildfire detections and satellite observations through dashboards for residents, farmers and industry.",
-    detailIntro: "For this hackathon project, I worked on bringing environmental data from several providers into one dashboard. Users can explore conditions in a region through a view tailored to their role.",
-    tags: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "FastAPI"
-    ],
-    githubUrl: "https://github.com/koushalkarthik15/EcoSphere",
-    liveUrl: "https://eco-sphere-wine.vercel.app",
-    detailUrl: "/projects/ecosphere",
-    metrics: [
-      {
-        value: "3",
-        label: "dashboard roles",
-        note: "Residents, farmers and industry"
-      },
-      {
-        value: "CO₂",
-        label: "emissions data",
-        note: "Climate TRACE"
-      },
-      {
-        value: "FIRMS",
-        label: "active fires",
-        note: "NASA observations"
-      },
-      {
-        value: "EO",
-        label: "Earth observation",
-        note: "Copernicus"
-      }
-    ],
-    pipelineSteps: [
-      "Select role",
-      "Choose region",
-      "Request data",
-      "Map observations"
-    ],
-    modules: [
-      {
-        name: "Climate TRACE",
-        description: "Emissions estimates provide context for industrial activity in a region."
-      },
-      {
-        name: "NASA FIRMS",
-        description: "Active fire detections highlight locations worth investigating."
-      },
-      {
-        name: "Copernicus",
-        description: "Satellite observations add geographic context to the map."
-      },
-      {
-        name: "Dashboard",
-        description: "Next.js presents the data through role-specific views backed by FastAPI."
-      }
-    ],
-    details: [
-      {
-        title: "Different questions by role",
-        description: "A farmer can look for nearby fire activity while an industrial user can focus on emissions in the same region."
-      },
-      {
-        title: "Reading the map",
-        description: "Fire detections and emissions estimates describe different phenomena. Keeping the sources visible helps users interpret each layer."
       }
     ]
   },
@@ -424,7 +313,7 @@ export const PROJECTS: ProjectItem[] = [
       {
         value: "81.2%",
         label: "test accuracy",
-        note: "Across all 1,908 test sessions"
+        note: "1,549 correct predictions across 1,908 sessions"
       },
       {
         value: "96%",
@@ -479,6 +368,163 @@ export const PROJECTS: ProjectItem[] = [
       {
         title: "API and test coverage",
         description: "The dashboard connects to seven REST endpoints. The project includes 26 automated tests across pytest and Jest."
+      }
+    ]
+  },
+  {
+    slug: "crisispilot",
+    title: "CrisisPilot",
+    shortTitle: "CrisisPilot",
+    tagline: "Incident management in Slack",
+    status: "Backend & AI",
+    accent: "sky",
+    featured: true,
+    summary: "Teams can assign incidents, review AI recommendations and track decisions in the Slack channel where they coordinate.",
+    detailIntro: "I built a FastAPI service that connects Slack interactions to incident records, monitoring jobs and AI agents. Responders can review evidence and recommendations alongside the history of an incident.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "SQLAlchemy",
+      "Slack Bolt"
+    ],
+    githubUrl: "https://github.com/koushalkarthik15/CrisisPilot-Slack",
+    detailUrl: "/projects/crisispilot",
+    evidence: {
+      label: "See the recommendation categories on GitHub",
+      href: "https://github.com/koushalkarthik15/CrisisPilot-Slack#key-features"
+    },
+    metrics: [
+      {
+        value: "8",
+        label: "incident categories",
+        note: "Recommendations for weather, public health, cybersecurity and five other categories"
+      },
+      {
+        value: "50+",
+        label: "Slack handlers",
+        note: "Interactive workflows"
+      },
+      {
+        value: "12",
+        label: "database tables",
+        note: "Async SQLAlchemy"
+      },
+      {
+        value: "3",
+        label: "example agent specialties",
+        note: "News, weather and inventory"
+      }
+    ],
+    pipelineSteps: [
+      "Slack event",
+      "Handler",
+      "Supervisor",
+      "Specialist agent",
+      "Human review"
+    ],
+    modules: [
+      {
+        name: "Slack interface",
+        description: "Slack Bolt handlers capture assignments and changes to incident status."
+      },
+      {
+        name: "Monitoring",
+        description: "Background jobs check watchlists for developments relevant to an operation."
+      },
+      {
+        name: "Agent routing",
+        description: "A supervisor selects a specialist based on the information a responder needs."
+      },
+      {
+        name: "Incident history",
+        description: "SQLite stores incident records, evidence and an audit timeline."
+      }
+    ],
+    details: [
+      {
+        title: "Human review",
+        description: "Responders can inspect the evidence behind a recommendation before deciding how to act."
+      },
+      {
+        title: "Separating storage from Slack",
+        description: "Repository classes handle database access. Dependency injection lets handlers use those classes without managing database sessions directly."
+      }
+    ]
+  },
+  {
+    slug: "ecosphere",
+    title: "EcoSphere",
+    shortTitle: "EcoSphere",
+    tagline: "Emissions and wildfire data on one map",
+    status: "Climate data",
+    accent: "teal",
+    featured: false,
+    summary: "Explore emissions, wildfire detections and satellite observations through dashboards for residents, farmers and industry.",
+    detailIntro: "For this hackathon project, I worked on bringing environmental data from several providers into one dashboard. Users can explore conditions in a region through a view tailored to their role.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "FastAPI"
+    ],
+    githubUrl: "https://github.com/koushalkarthik15/EcoSphere",
+    liveUrl: "https://eco-sphere-wine.vercel.app",
+    detailUrl: "/projects/ecosphere",
+    metrics: [
+      {
+        value: "3",
+        label: "dashboard roles",
+        note: "Residents, farmers and industry"
+      },
+      {
+        value: "4",
+        label: "documented data sources",
+        note: "Climate TRACE, NASA FIRMS, Copernicus and Google Earth Engine"
+      },
+      {
+        value: "FIRMS",
+        label: "active fires",
+        note: "NASA observations"
+      },
+      {
+        value: "EO",
+        label: "Earth observation",
+        note: "Copernicus"
+      }
+    ],
+    pipelineSteps: [
+      "Select role",
+      "Choose region",
+      "Request data",
+      "Map observations"
+    ],
+    modules: [
+      {
+        name: "Climate TRACE",
+        description: "Emissions estimates provide context for industrial activity in a region."
+      },
+      {
+        name: "NASA FIRMS",
+        description: "Active fire detections highlight locations worth investigating."
+      },
+      {
+        name: "Copernicus",
+        description: "Satellite observations add geographic context to the map."
+      },
+      {
+        name: "Dashboard",
+        description: "Next.js presents the data through role-specific views backed by FastAPI."
+      }
+    ],
+    details: [
+      {
+        title: "Different questions by role",
+        description: "A farmer can look for nearby fire activity while an industrial user can focus on emissions in the same region."
+      },
+      {
+        title: "Reading the map",
+        description: "Fire detections and emissions estimates describe different phenomena. Keeping the sources visible helps users interpret each layer."
       }
     ]
   }

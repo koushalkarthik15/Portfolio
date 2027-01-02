@@ -3,6 +3,13 @@ import { ArrowDown, Cable, Database, Layers, Network } from "lucide-react";
 import type { ProjectItem } from "@/lib/data";
 
 const systems = {
+  budgetatlas: {
+    color: "#6fddd8",
+    entry: "React chat",
+    service: "FastAPI",
+    branches: ["SQLite records", "ChromaDB passages"],
+    caption: "Budget Atlas combines spending calculations with cited policy passages.",
+  },
   qrshield: {
     color: "#69dfaf",
     entry: "Next.js and Flutter clients",
@@ -33,6 +40,17 @@ export default function ProjectPreview({
   slug: ProjectItem["slug"];
   detail?: boolean;
 }) {
+  if (slug === "budgetatlas" && detail) {
+    return (
+      <a href="/budgetatlas-architecture.svg" target="_blank" rel="noopener noreferrer" className="block">
+        <Image src="/budgetatlas-architecture.svg" width={773} height={865}
+          alt="Budget Atlas UML showing React, FastAPI, spending calculations and policy retrieval"
+          className="w-full h-auto rounded-lg bg-white" />
+        <span className="mt-2 block text-sm">Open the full-size UML diagram ↗</span>
+      </a>
+    );
+  }
+
   if (slug === "mini-soc") {
     return (
       <div className="relative w-full aspect-[16/10] bg-[#03101c]">

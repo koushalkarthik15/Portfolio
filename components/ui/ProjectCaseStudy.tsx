@@ -163,6 +163,11 @@ export default function ProjectCaseStudy({ project }: { project: ProjectItem }) 
             </div>
           ))}
         </div>
+        {project.benchmarkNote && (
+          <p className="mt-4 text-sm leading-relaxed" style={{ color: "var(--soft)" }}>
+            {project.benchmarkNote}
+          </p>
+        )}
         {project.evidence && (
           <a
             href={project.evidence.href}
